@@ -1,58 +1,36 @@
-﻿<!-- Common Project Tags:
-command-line 
-console-applications 
-desktop-app 
-desktop-application 
-dotnet 
-dotnet-core 
-netcore 
-netframework 
-netframework48 
-tool 
-tools 
-vbnet 
-visualstudio 
-windows 
-windows-app 
-windows-application 
-windows-applications 
-windows-forms 
-winforms 
- -->
-
-<div align="center">
-  <img src="/Images/App.ico" width="100" alt="Logo">
+﻿<div align="center">
+  <img src="/Source/RegexFileCleaner/Resources/App.ico" width="100" alt="Logo">
   
-  <h1>PROJECT NAME</h1>
+  <h1>Regex File Cleaner</h1>
 
-### PROJECT DESCRIPTION
+### A Windows desktop tool for finding, reviewing and managing files and folders using regular expressions.
 
 </div>
 
 ------------------
 
 <p align="center">
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/network/members"><img src="https://img.shields.io/github/forks/ElektroStudios/PROJECT_NAME.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%8D%B4%20Forks" alt="Forks"></a>&nbsp;
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/graphs/contributors"><img src="https://img.shields.io/github/contributors/ElektroStudios/PROJECT_NAME.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%91%A5%20Contributors" alt="Contributors"></a>&nbsp;
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/network/members"><img src="https://img.shields.io/github/forks/ElektroStudios/Regex-File-Cleaner.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%8D%B4%20Forks" alt="Forks"></a>&nbsp;
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/graphs/contributors"><img src="https://img.shields.io/github/contributors/ElektroStudios/Regex-File-Cleaner.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%91%A5%20Contributors" alt="Contributors"></a>&nbsp;
     <a href="https://github.com/ElektroStudios"><img src="https://img.shields.io/github/followers/ElektroStudios.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%91%A4%20Followers" alt="Followers"></a>&nbsp;
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/watchers"><img src="https://img.shields.io/github/watchers/ElektroStudios/PROJECT_NAME.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%91%80%20Watchers" alt="Watchers"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/watchers"><img src="https://img.shields.io/github/watchers/ElektroStudios/Regex-File-Cleaner.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%91%80%20Watchers" alt="Watchers"></a>
     <a href="https://github.com/sponsors/ElektroStudios"><img src="https://img.shields.io/github/sponsors/ElektroStudios.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%F0%9F%92%96%20Sponsors" alt="Sponsors"></a>&nbsp;
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/stargazers"><img src="https://img.shields.io/github/stars/ElektroStudios/PROJECT_NAME.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%E2%AD%90%20Stars" alt="Stars"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/stargazers"><img src="https://img.shields.io/github/stars/ElektroStudios/Regex-File-Cleaner.svg?style=social&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg%3D%3D&label=%E2%AD%90%20Stars" alt="Stars"></a>
   <br>
   <br>
-    <a href="https://ci.appveyor.com/project/ElektroStudios/PROJECT_NAME"><img src="https://ci.appveyor.com/api/projects/status/github/ElektroStudios/PROJECT_NAME?svg=true" alt="AppVeyor CI"></a>
-    <a href="https://sonarcloud.io/summary/new_code?id=ElektroStudios_PROJECT_NAME"><img src="https://sonarcloud.io/api/project_badges/measure?project=ElektroStudios_PROJECT_NAME&metric=alert_status" alt="SonarCloud Quality Gate"></a>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/releases/latest"><img src="https://img.shields.io/github/v/release/ElektroStudios/PROJECT_NAME" alt="Latest Release"></a>
+    <a href="https://ci.appveyor.com/project/ElektroStudios/regex-file-cleaner"><img src="https://ci.appveyor.com/api/projects/status/github/ElektroStudios/Regex-File-Cleaner?svg=true" alt="AppVeyor CI"></a>
+    <a href="https://sonarcloud.io/summary/new_code?id=ElektroStudios_Regex-File-Cleaner"><img src="https://sonarcloud.io/api/project_badges/measure?project=ElektroStudios_Regex-File-Cleaner&metric=alert_status" alt="SonarCloud Quality Gate"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/ElektroStudios/Regex-File-Cleaner" alt="Latest Release"></a>
     <a href="https://learn.microsoft.com/en-us/dotnet/visual-basic/"><img src="https://img.shields.io/badge/language-VB.NET-purple.svg?logo=visualbasic" alt="Language"></a>
     <a href="https://learn.microsoft.com/en-us/windows/apps/"><img src="https://img.shields.io/badge/platform-Windows-lightgray.svg" alt="Platform"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/ElektroStudios/PROJECT_NAME" alt="License"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/ElektroStudios/Regex-File-Cleaner" alt="License"></a>
   <br>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/archive/HEAD.zip"><img src="https://img.shields.io/github/repo-size/ElektroStudios/PROJECT_NAME" alt="Repo size"></a>
-    <a href="https://somsubhra.github.io/github-release-stats/?username=ElektroStudios&repository=PROJECT_NAME"><img src="https://img.shields.io/github/downloads/ElektroStudios/PROJECT_NAME/total.svg?label=total%20downloads" alt="Total Downloads"></a>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/commits"><img src="https://img.shields.io/github/last-commit/ElektroStudios/PROJECT_NAME" alt="Last commit"></a>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/pulls"><img src="https://img.shields.io/github/issues-pr/ElektroStudios/PROJECT_NAME" alt="Pull Requests"></a>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/ElektroStudios/PROJECT_NAME?color=blue" alt="Open Issues"></a><a href="https://github.com/ElektroStudios/PROJECT_NAME/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/ElektroStudios/PROJECT_NAME?label=&color=28a745" alt="Closed Issues"></a>
-    <a href="https://github.com/ElektroStudios/PROJECT_NAME/pulse"><img src="https://img.shields.io/badge/maintained-yes-green.svg" alt="Maintenance"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/archive/HEAD.zip"><img src="https://img.shields.io/github/repo-size/ElektroStudios/Regex-File-Cleaner" alt="Repo size"></a>
+    <a href="https://somsubhra.github.io/github-release-stats/?username=ElektroStudios&repository=Regex-File-Cleaner"><img src="https://img.shields.io/github/downloads/ElektroStudios/Regex-File-Cleaner/total.svg?label=total%20downloads" alt="Total Downloads"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/commits"><img src="https://img.shields.io/github/last-commit/ElektroStudios/Regex-File-Cleaner" alt="Last commit"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/pulls"><img src="https://img.shields.io/github/issues-pr/ElektroStudios/Regex-File-Cleaner" alt="Pull Requests"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/issues?q=is%3Aissue+is%3Aopen"><img src="https://img.shields.io/github/issues/ElektroStudios/Regex-File-Cleaner?color=blue" alt="Open Issues"></a><a href="https://github.com/ElektroStudios/Regex-File-Cleaner/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/ElektroStudios/Regex-File-Cleaner?label=&color=28a745" alt="Closed Issues"></a>
+    <a href="https://github.com/ElektroStudios/Regex-File-Cleaner/pulse"><img src="https://img.shields.io/badge/maintained-yes-green.svg" alt="Maintenance"></a>
   <br>
   <br>
     <a href="https://en.wikipedia.org/wiki/Spanish_Empire"><img src="https://img.shields.io/badge/Made_in-Spain_%F0%9F%87%AA%F0%9F%87%B8-AA151B?style=flat" alt="Made in Spain"></a>
@@ -62,50 +40,91 @@ winforms
 
 ## 👋 Introduction
 
-INTRODUCTION TEXT
+**Regex File Cleaner** is a VB.NET Windows Forms application that searches file or folder names using one or more .NET regular expressions. Matching items are displayed in a results list, where you can inspect the expressions and captures that matched each name before deciding what to do with it.
+
+Selected results can be sent to the Recycle Bin, permanently deleted, copied or moved to another folder. Searching itself does not modify the filesystem.
 
 ## 💡 Motivation
 
-MOTIVATION TEXT
+Cleaning up large collections of files often means finding names that follow a particular pattern: temporary files, unwanted suffixes, duplicate naming conventions or folders that should be reorganized. Searching manually or writing a disposable script for every naming pattern can be tedious, especially when several expressions are needed and some matches must be kept.
 
-##### ⚡ The Real Question
-###### REAL QUESTION TEXT
+The idea behind this tool is to keep reusable regular expressions and review their actual matches before carrying out any filesystem operation.
 
 ## 🖼️ Screenshots
 
-![screenshot](/Images/screenshot.png)
-
-## 🎦 Videos
-
-<!-- Download a recorded video by clicking [here](/Video/video.mp4) -->
-
-<!-- See a recorded video by clicking on the following button:
-[![PROJECT_NAME DEMO VIDEO](Images/demo_video.jpg)](https://www.youtube.com/watch?v=XXXXXXXXX)  -->
+<p align="center">
+  <img src="Images/screenshot_light_01.png" width="48%" alt="Search results in light theme">
+  <img src="Images/screenshot_dark_01.png" width="48%" alt="Search results in dark theme">
+</p>
+<p align="center">
+  <img src="Images/screenshot_light_02.png" width="48%" alt="Color-coded search results in light theme">
+  <img src="Images/screenshot_dark_02.png" width="48%" alt="Color-coded search results in dark theme">
+</p>
 
 ## 🤖 Features
 
-FEATURES TEXT
+- Search file names or folder names in an input directory, optionally including subfolders.
+- Apply multiple regular expressions in one search; inspect all matching rules and capture groups for each result.
+- Filter files by extension using a semicolon-separated list, built-in extension presets or `*` for all files.
+- Include or exclude the file extension from regex matching independently of the extension filter.
+- Edit, enable, disable, save and restore regex rules; assign optional colors to distinguish matches visually.
+- Review a sortable results list with selectable items, full or abbreviated paths, match details and skipped entries.
+- Send selected items to the Windows Recycle Bin, permanently delete them, copy them or move them after confirmation.
+- Configure transfer options: overwrite existing files, preserve folder structure, file attributes and file dates.
+- Keep remaining results after operations instead of discarding the entire search list.
+- Cancel ongoing operations and monitor progress, including Windows taskbar progress.
+- Switch between light and dark themes.
 
 ## ⚠️ Limitations
 
-LIMITATIONS TEXT
+- Regular expressions match item names, not file contents or full directory paths.
+- Patterns use the .NET regular expression engine and are case-sensitive unless the expression specifies otherwise (for example, `(?i)`). Each regex match has a 250 ms timeout; a timeout aborts the scan with an error.
+- Reparse points, including junctions and symbolic links, are skipped during scanning. Inaccessible entries and ambiguous Windows names may also be skipped.
+- Recycle Bin support depends on Windows and the target location. Permanent deletion cannot be undone by this application.
+- Acting on a selected folder also affects its contents, including items that did not match a rule. Cancellation does not undo operations already completed.
 
 ## 📝 Requirements
 
-- Microsoft Windows OS.
+- Microsoft Windows with .NET Framework 4.8 or later compatible .NET Framework runtime (such as 4.8.1).
+- For building from source: a Windows development environment with a recent .NET SDK (for example, .NET 10 SDK).
+- For running the portable unit tests: .NET 8 runtime. The Windows-specific test suite targets .NET Framework 4.8.
 
 ## 🚀 Getting Started
 
-1. Navigate to the **[Releases page](https://github.com/ElektroStudios/PROJECT_NAME/releases/latest)**.
-2. Download the latest `.zip` archive or the `.exe` setup installer, depending on your preference.
-3. If you downloaded the `.zip` archive, extract its contents to your preferred directory.
-   <br> 
-   If you downloaded the `.exe` file, run it and follow the installation wizard.
-4. Run the executable file to launch the application.
+1. Navigate to the **[Releases page](https://github.com/ElektroStudios/Regex-File-Cleaner/releases/latest)**.
+2. Download the latest application archive, if available, and extract its contents to your preferred directory.
+3. Run `Regex File Cleaner.exe`, keeping its accompanying files in the same directory.
+4. Choose an input folder, configure the search options and edit or select the regex rules you want to apply.
+5. Click **Search** to preview matching items. Inspect the results and select only the items you want to process.
+6. Choose an action from the drop-down next to the action button and confirm the operation. For copy or move, specify a destination and review the transfer options.
 
-## 🔄 Change Log
+### Example
 
-Explore the complete list of changes, bug fixes, and improvements across different releases by clicking [here](/Docs/CHANGELOG.md).
+To locate `.tmp` and `.bak` files, enter `tmp; bak` in **Extensions**, enable matching file extensions, and add this rule:
+
+```regex
+(?i)\.(tmp|bak)$
+```
+
+Select the rule, run **Search** and review the results before choosing an action. This expression matches the file extension, regardless of letter case.
+
+### Build from source
+
+From the repository root, on Windows:
+
+```powershell
+dotnet restore "Source\Regex File Cleaner.sln"
+dotnet build "Source\Regex File Cleaner.sln" -c Release --no-restore
+```
+
+The application is built into `Source/RegexFileCleaner/bin/Release/net48/`.
+
+To run the xUnit v3 test suites after building:
+
+```powershell
+dotnet test "Source\RegexFileCleaner.Tests\RegexFileCleaner.Tests.vbproj" -c Release --no-build --no-restore
+dotnet test "Source\RegexFileCleaner.Windows.Tests\RegexFileCleaner.Windows.Tests.vbproj" -c Release --no-build --no-restore
+```
 
 ------------------
 
@@ -113,11 +132,16 @@ Explore the complete list of changes, bug fixes, and improvements across differe
 
 This work relies on the following technologies, libraries or resources: 
 
- - [.NET Framework](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
+ - [.NET Framework](https://dotnet.microsoft.com/en-us/download/dotnet-framework) and Windows Forms
+ - [Scintilla5.NET](https://www.nuget.org/packages/Scintilla5.NET) — regex and match details editors
+ - [Ookii.Dialogs.WinForms](https://www.nuget.org/packages/Ookii.Dialogs.WinForms) — Windows folder dialogs
+ - [System.Resources.Extensions](https://www.nuget.org/packages/System.Resources.Extensions) — resource support
+ - [xUnit.net v3](https://xunit.net/) — automated tests
+ - [GitHub Octicons](https://github.com/primer/octicons) — GitHub icon ([license](Source/RegexFileCleaner/Resources/Octicons-LICENSE.txt))
 
 ## 💪 Contributing
 
-Your contribution is highly appreciated!. If you have any ideas, suggestions, or encounter issues, feel free to open an issue by clicking [here](https://github.com/ElektroStudios/PROJECT_NAME/issues/new/choose). 
+Your contribution is highly appreciated!. If you have any ideas, suggestions, or encounter issues, feel free to open an issue by clicking [here](https://github.com/ElektroStudios/Regex-File-Cleaner/issues/new/choose). 
 
 Your input helps make this Work better for everyone. Thank you for your support! 🚀
 

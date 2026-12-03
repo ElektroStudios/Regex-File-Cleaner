@@ -239,7 +239,6 @@ Namespace DevCase.Core.Application.UserSettings
         ''' </summary>
         Private Shared ReadOnly DefaultFileName As String = "user.config" ' Note: THIS VALUE CANNOT BE NULL.
 
-        ' @@@ChatGPT: Se serializa la actualización del archivo entre instancias del proveedor en el proceso.
         Private Shared ReadOnly SaveLock As New Object()
 
 #End Region
@@ -431,7 +430,6 @@ Namespace DevCase.Core.Application.UserSettings
         <DebuggerStepperBoundary>
         Public Overrides Function GetPropertyValues(context As SettingsContext, properties As SettingsPropertyCollection) As SettingsPropertyValueCollection
 
-            ' @@@ChatGPT: Se valida la colección y se distingue un archivo inexistente de uno corrupto o inaccesible.
             If properties Is Nothing Then
                 Throw New ArgumentNullException(NameOf(properties))
             End If
@@ -449,14 +447,12 @@ Namespace DevCase.Core.Application.UserSettings
                     ' Element not found in file: rely on the default value
                     ' declared via DefaultSettingValueAttribute.
                     spv.SerializedValue = prop.DefaultValue
-                    ' @@@ChatGPT: El valor predeterminado leído tampoco constituye una modificación.
                     spv.IsDirty = False
                     values.Add(spv)
                     Continue For
                 End If
 
                 ' Special handling for StringCollection: rebuild from <string> child elements.
-                ' @@@ChatGPT: Se distingue Nothing de una colección vacía y se reconstruyen los elementos nulos.
                 If String.Equals(CStr(el.Attribute("isNull")), "true", StringComparison.Ordinal) Then
                     spv.PropertyValue = Nothing
 
@@ -468,7 +464,6 @@ Namespace DevCase.Core.Application.UserSettings
                     Next
                     spv.PropertyValue = collection
 
-                ' @@@ChatGPT: Los datos binarios se recuperan como bytes, no como una cadena incompatible.
                 ElseIf prop.SerializeAs = SettingsSerializeAs.Binary Then
                     spv.SerializedValue = Convert.FromBase64String(el.Value)
 
@@ -483,12 +478,10 @@ Namespace DevCase.Core.Application.UserSettings
                 Else
 
                     ' Fallback for any other complex type: read from CData (or text).
-                    ' @@@ChatGPT: Se concatena todo el texto para no perder datos si hay varias secciones CDATA.
                     spv.SerializedValue = el.Value
 
                 End If
 
-                ' @@@ChatGPT: Los valores recién cargados no deben marcarse como modificados por el setter.
                 spv.IsDirty = False
                 values.Add(spv)
 
@@ -516,7 +509,6 @@ Namespace DevCase.Core.Application.UserSettings
         <DebuggerStepperBoundary>
         Public Overrides Sub SetPropertyValues(context As SettingsContext, values As SettingsPropertyValueCollection)
 
-            ' @@@ChatGPT: Se valida antes de crear directorios o modificar el archivo; un lote vacío no borra los ajustes.
             If values Is Nothing Then
                 Throw New ArgumentNullException(NameOf(values))
             End If
@@ -531,7 +523,6 @@ Namespace DevCase.Core.Application.UserSettings
 
             For Each val As SettingsPropertyValue In values
 
-                ' @@@ChatGPT: Un nombre de propiedad vacío no representa un ajuste válido y no debe sobrescribirse como unknown.
                 Dim nodeName As String = val.Property.Name
                 If String.IsNullOrEmpty(nodeName) Then
                     Throw New ArgumentException("A setting property must have a name.", NameOf(values))
@@ -543,7 +534,6 @@ Namespace DevCase.Core.Application.UserSettings
                 Dim settingElement As New XElement(nodeName)
 
                 If liveValue Is Nothing Then
-                    ' @@@ChatGPT: Se marca el valor nulo para distinguirlo de una cadena o colección vacía.
                     settingElement.SetAttributeValue("isNull", "true")
                     root.Add(settingElement)
                     Continue For
@@ -554,7 +544,6 @@ Namespace DevCase.Core.Application.UserSettings
 
                     Dim stringCollection As StringCollection = DirectCast(liveValue, StringCollection)
                     For Each item As String In stringCollection
-                        ' @@@ChatGPT: Se conserva la diferencia entre una entrada nula y una cadena vacía.
                         Dim child As New XElement("string", item)
                         If item Is Nothing Then
                             child.SetAttributeValue("isNull", "true")
@@ -562,7 +551,6 @@ Namespace DevCase.Core.Application.UserSettings
                         settingElement.Add(child)
                     Next
 
-                ' @@@ChatGPT: Se codifican los bytes serializados en Base64 en lugar de perderlos mediante ToString.
                 ElseIf val.Property.SerializeAs = SettingsSerializeAs.Binary Then
                     Dim serialized As Byte() = TryCast(val.SerializedValue, Byte())
                     If serialized Is Nothing Then
@@ -570,7 +558,6 @@ Namespace DevCase.Core.Application.UserSettings
                     End If
                     settingElement.Value = Convert.ToBase64String(serialized)
 
-                ' @@@ChatGPT: Si la propiedad solicita serialización XML, se respeta incluso para los tipos escalares.
                 ElseIf val.Property.SerializeAs <> SettingsSerializeAs.Xml AndAlso
                        (propertyType.IsPrimitive OrElse
                         propertyType Is GetType(String) OrElse
@@ -578,7 +565,6 @@ Namespace DevCase.Core.Application.UserSettings
                         propertyType.IsEnum) Then
 
                     ' Simple scalar types: store as plain text.
-                    ' @@@ChatGPT: Se conserva la precisión de Single y Double con formatos de ida y vuelta de .NET Framework.
                     If propertyType Is GetType(Double) Then
                         settingElement.Value = CDbl(liveValue).ToString("G17", CultureInfo.InvariantCulture)
                     ElseIf propertyType Is GetType(Single) Then
@@ -590,12 +576,10 @@ Namespace DevCase.Core.Application.UserSettings
 
                     ' Fallback for any other complex type: use the original SerializedValue
                     ' but stored as a CData section so it stays readable in the file.
-                    ' @@@ChatGPT: Un valor no nulo sin datos serializados no debe reemplazar silenciosamente el ajuste previo.
                     Dim serialized As String = TryCast(val.SerializedValue, String)
                     If serialized Is Nothing Then
                         Throw New InvalidOperationException($"Setting '{nodeName}' did not produce a text serialized value.")
                     End If
-                    ' @@@ChatGPT: Se utiliza texto escapado para conservar delimitadores CDATA y retornos de carro.
                     If serialized.Contains("]]>") OrElse serialized.Contains(ControlChars.Cr) Then
                         settingElement.Value = serialized
                     Else
@@ -606,8 +590,6 @@ Namespace DevCase.Core.Application.UserSettings
                 root.Add(settingElement)
             Next
 
-            ' @@@ChatGPT: Se conservan ajustes no incluidos en el lote y se escribe en un temporal antes de sustituir el archivo,
-            ' @@@ChatGPT: evitando truncar la configuración anterior si la serialización o la escritura falla.
             SyncLock FlexibleSettingsProvider.SaveLock
                 Dim doc As XDocument = FlexibleSettingsProvider.LoadSettingsDocument(effectiveConfigFilePath)
                 For Each settingElement As XElement In root.Elements()
@@ -615,8 +597,6 @@ Namespace DevCase.Core.Application.UserSettings
                     doc.Root.Add(New XElement(settingElement))
                 Next
 
-                ' @@@ChatGPT: La indentación original conservada como nodos de texto impide que XmlWriter vuelva a formatear el XML.
-                ' @@@ChatGPT: Se eliminan únicamente los espacios estructurales del documento y su raíz, sin alterar los valores ni CDATA.
                 doc.Nodes().OfType(Of XText)().Where(
                     Function(node As XText) node.NodeType = System.Xml.XmlNodeType.Text AndAlso String.IsNullOrWhiteSpace(node.Value)).Remove()
                 doc.Root.Nodes().OfType(Of XText)().Where(
@@ -626,7 +606,6 @@ Namespace DevCase.Core.Application.UserSettings
                 Dim temporaryPath As String = Path.Combine(directoryPath, Guid.NewGuid().ToString("N") & ".tmp")
                 Try
                     Using fs As New FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None)
-                        ' @@@ChatGPT: Se codifican los retornos de carro para que XML no los normalice al leer.
                         Dim writerSettings As New System.Xml.XmlWriterSettings With {
                             .Indent = True,
                             .NewLineHandling = System.Xml.NewLineHandling.Entitize,
@@ -655,18 +634,15 @@ Namespace DevCase.Core.Application.UserSettings
 
 #Region " Private Methods "
 
-        ' @@@ChatGPT: Se comparte la lectura; solo se devuelve un documento nuevo cuando el archivo no existe.
         Private Shared Function LoadSettingsDocument(filePath As String) As XDocument
             Try
                 Using fs As New FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read Or FileShare.Delete)
-                    ' @@@ChatGPT: Se deshabilitan DTD y resolución externa al cargar el XML.
                     Dim readerSettings As New System.Xml.XmlReaderSettings With {
                         .DtdProcessing = System.Xml.DtdProcessing.Prohibit,
                         .XmlResolver = Nothing
                     }
                     Dim doc As XDocument
                     Using reader As System.Xml.XmlReader = System.Xml.XmlReader.Create(fs, readerSettings)
-                        ' @@@ChatGPT: Se conservan valores que contienen exclusivamente espacios en blanco.
                         doc = XDocument.Load(reader, LoadOptions.PreserveWhitespace)
                     End Using
                     If doc.Root Is Nothing OrElse doc.Root.Name <> XName.Get("settings") Then
@@ -714,7 +690,6 @@ Namespace DevCase.Core.Application.UserSettings
 
             ' Expand to full path.
             If Not String.IsNullOrWhiteSpace(currentBaseDirectoryPath) Then
-                ' @@@ChatGPT: Las rutas relativas se resuelven respecto de la aplicación, no del directorio de trabajo mutable.
                 If Not Path.IsPathRooted(currentBaseDirectoryPath) Then
                     currentBaseDirectoryPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, currentBaseDirectoryPath)
                 End If
@@ -727,7 +702,6 @@ Namespace DevCase.Core.Application.UserSettings
             End If
 
             ' Try creating the directory.
-            ' @@@ChatGPT: Solo se aplica el fallback a errores de acceso o E/S; si también falla, se conserva la causa.
             Try
                 Directory.CreateDirectory(currentBaseDirectoryPath)
             Catch ex As Exception When TypeOf ex Is IOException OrElse TypeOf ex Is UnauthorizedAccessException OrElse TypeOf ex Is SecurityException
@@ -742,7 +716,6 @@ Namespace DevCase.Core.Application.UserSettings
             ' Verify that we can read from and write to the directory path.
             If Not UtilDirectory.HasReadAndWriteAccess(currentBaseDirectoryPath) Then
 
-                ' @@@ChatGPT: Se comprueba también el directorio predeterminado cuando ya estaba seleccionado y no es accesible.
                 If currentBaseDirectoryPath <> FlexibleSettingsProvider.DefaultBaseDirectoryPath Then
                     currentBaseDirectoryPath = FlexibleSettingsProvider.DefaultBaseDirectoryPath
                     If Not UtilDirectory.HasReadAndWriteAccess(currentBaseDirectoryPath) Then
@@ -771,7 +744,6 @@ Namespace DevCase.Core.Application.UserSettings
         <DebuggerStepThrough>
         Private Shared Function GetEffectiveDirectoryName() As String
 
-            ' @@@ChatGPT: Se captura una sola vez la combinación de flags para no mezclar lecturas durante el cálculo.
             Dim flags As FlexibleSettingsDirectoryNameFlags = FlexibleSettingsProvider.DirectoryNameFlags
             Dim appendApplicationName As Boolean =
                 flags.HasFlag(FlexibleSettingsDirectoryNameFlags.ApplicationName)
@@ -848,7 +820,6 @@ Namespace DevCase.Core.Application.UserSettings
                             GetType(FlexibleSettingsProvider).FullName ' Fallback: Use the current type full name.
                         )
 
-                    ' @@@ChatGPT: Se validan tipo y longitud antes de crear el hash y se rechaza una fábrica que no proporciona una instancia.
                     Dim algorithmType As Type = FlexibleSettingsProvider.HashAlgorithmType
                     Dim requestedLength As Integer = FlexibleSettingsProvider.HashLength
                     If algorithmType Is Nothing Then
@@ -900,7 +871,6 @@ Namespace DevCase.Core.Application.UserSettings
         <DebuggerStepThrough>
         Private Shared Function GetEffectiveFileName() As String
 
-            ' @@@ChatGPT: Se usa una única lectura para evitar devolver Nothing si cambia la configuración durante la operación.
             Dim fileName As String = FlexibleSettingsProvider.FileName
             Return If(Not String.IsNullOrWhiteSpace(fileName),
                       fileName,

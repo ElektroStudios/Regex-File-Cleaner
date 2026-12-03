@@ -1,0 +1,19 @@
+# Repository and engineering baseline
+
+## Verified snapshot
+- Repository: https://github.com/ElektroStudios/Regex-File-Cleaner ; branch main, inspected commit `c68732fa1698c072cfa2d6e1feccae2dc0f25d1b`. Two commit messages: `First commit` and `Initial commit`; neither provides a detailed bugfix body. Local source ZIP and selected remote blobs agree after CRLF normalization (16 files checked); source and supplied conversation are the technical evidence. Re-check the current revision for each future task.
+- Production version 1.0.0.0 in `Source/RegexFileCleaner/My Project/AssemblyInfo.vb`. The earlier names Delete MP3 files that matches Regexes, MP3 Cleanup, MP3 Regex Cleanup and File Regex Cleanup are historical, not current names or format restrictions. README, Docs/CHANGELOG.md, root CI and generic agent directories are placeholders in this snapshot; do not treat their version numbers, solution names or project keys as current contracts.
+- `Source/Regex File Cleaner.sln` contains four SDK-style projects. `Directory.Build.props` sets Option Strict/Explicit On, Infer Off and deterministic builds. All 102 VB files in the supplied tree are UTF-8 BOM/CRLF (including shared interop and tests). Preserve generated file conventions; use explicit typed code for new handwritten files.
+
+| Project | Target and role |
+|---|---|
+| `RegexFileCleaner` | net48 WinExe, VB application framework, `My.MyApplication`, blank RootNamespace, assembly `Regex File Cleaner`, WinForms, handwritten AssemblyInfo, binding redirects |
+| `RegexFileCleaner.Core` | netstandard2.0; read-only scanning, snapshots, path helpers, result projection, removal and transfers |
+| `RegexFileCleaner.Tests` | net8.0 xUnit v3 executable; references Core and links six real portable presentation/interaction source files |
+| `RegexFileCleaner.Windows.Tests` | net48 WinForms xUnit v3 executable; references real desktop assembly; IsTestProject true only on Windows |
+
+- Desktop dependencies: Ookii.Dialogs.WinForms 4.0.0, Scintilla5.NET 7.1.1, System.Resources.Extensions 11.0.0, Microsoft.NETFramework.ReferenceAssemblies 1.0.3 (private); System.Configuration framework reference. No packages.config or external DevCase package/project reference. Do not remove the active resource package or reintroduce a removed dependency without a specific task and verified resource/build compatibility.
+- Extracted DevCase files under desktop `DevCase/` retain their namespaces: shell COM FileOperation wrapper, progress sink, interfaces/enums, ComObjectDisposer, FlexibleSettingsProvider and UtilDirectory. They are local production code, not an external library. Do not bulk replace them from another project or assume identical behavior.
+- `Shared/Interop/NativeMethods.vb` is linked into Core, desktop and Windows tests with CORE_NATIVE, DESKTOP_NATIVE, TEST_NATIVE conditional sections. Preserve ABI and namespace selection. Keep native imports centralized; review actual native definitions before changing signatures, not just reflection expectations.
+- Desktop `Forms/Main/Form1.*.vb`, `Forms/Dialogs`, `Controls/Editors`, `Controls/Grids`, `Interaction`, `Presentation`, `Services`, `Theming`, `Interop`, `Resources` are deliberate separation of concerns. Preserve partial-class relationships and project DependentUpon/SubType metadata. Designer-generated InitializeComponent must remain visible and editable in Visual Studio; use designer files for serializable layout and runtime partials for behavior. Only edit designer directly when requested/necessary, not while the user is editing it.
+- net8 test execution does not authorize net8-only APIs in Core or desktop. Compile Core against netstandard2.0 and actual net48 consumers; observe project-specific APIs and native Windows behavior. No C# migration or dependency on unrelated DevCase UI controls.

@@ -8,6 +8,27 @@ Imports System.Windows.Forms
 Imports Xunit
 
 Partial Public NotInheritable Class WindowsResourceTests
+    <Theory, InlineData(999), InlineData(1000), InlineData(1001), InlineData(5000)>
+    Public Sub ExpressionHintRespectsLengthLimit(length As Integer)
+        Dim value As String = New String("x"c, length - 1) & "z"
+        Dim actual As String = DarkGrid.GetHintText(value, "patternColumn")
+        Dim expected As String = If(length <= 1000, value, New String("x"c, 999) & "…")
+        Assert.Equal(expected, actual)
+    End Sub
+
+    <Fact>
+    Public Sub ExpressionHintDoesNotSplitSurrogatePair()
+        Dim prefix As String = New String("x"c, 998)
+        Dim value As String = prefix & Char.ConvertFromUtf32(&H1F600) & "z"
+        Assert.Equal(prefix & "…", DarkGrid.GetHintText(value, "patternColumn"))
+    End Sub
+
+    <Theory, InlineData("fullPathColumn"), InlineData("outcomeColumn")>
+    Public Sub NonExpressionHintsRetainFullText(columnName As String)
+        Dim value As String = New String("x"c, 5000)
+        Assert.Equal(value, DarkGrid.GetHintText(value, columnName))
+    End Sub
+
     <Fact>
     Public Sub ColorCanBeClearedWithoutAffectingNeighbor()
         RunSta(Sub()

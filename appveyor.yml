@@ -1,10 +1,6 @@
-﻿# ------------------------------------------
-# CUSTOMIZABLE TEMPLATE REPOSITORY VARIABLES
-# ------------------------------------------
-environment:
-  APP_DIR_NAME: "PROJECT_NAME_WITHOUT_DASHES"
-  SOLUTION_EXT: "slnx" # Use "sln" (VS2019, VS2022) or "slnx" (VS 2026)
-# ------------------------------------------
+﻿environment:
+  SOLUTION_PATH: 'Source\Regex File Cleaner.sln'
+  APP_OUTPUT_PATH: 'Source\RegexFileCleaner\bin\Release\net48'
 
 version: CI Build {Build}
 
@@ -19,84 +15,66 @@ skip_commits:
     - 'Website/**/*'
     - '*.md'
     - '*.zip'
-    - '*.yml'
 
 image: Visual Studio 2026
 configuration: Release
 
 install:
-  # [NET48] Uncomment only if the build VM lacks the .NET 4.8 Developer Pack:
-  #- choco install netfx-4.8-devpack --no-progress -y
-  - git submodule update --init --recursive
-
-before_build:
-  # [NET48] Legacy packages.config & PackageReference:
-  #- nuget locals all -clear
-  #- nuget restore "Source\%APP_DIR_NAME%.%SOLUTION_EXT%"
-  # [MODERN .NET (5/6/8/10+)] SDK-style projects:
-  - dotnet nuget locals all --clear
-  - dotnet restore "Source\%APP_DIR_NAME%.%SOLUTION_EXT%"
-
-build_script:
-  # [NET48] Classic MSBuild (required for legacy non-SDK projects / COM refs):
-  #- msbuild "Source\%APP_DIR_NAME%.%SOLUTION_EXT%" /p:Configuration=%configuration% /maxcpucount
-  # [MODERN .NET (5/6/8/10+)] .NET CLI build:
-  - dotnet build "Source\%APP_DIR_NAME%.%SOLUTION_EXT%" --configuration %configuration% --no-restore
-
-test_script:
-  # [UNIVERSAL] Auto-detects xUnit v3 / MTP (.exe) and MSTest / xUnit v2 (.dll) on both NET48 and Modern .NET:
+  # The desktop and Windows tests target .NET Framework 4.8.
+  # The portable xUnit v3 suite needs the .NET 8 runtime.
   - ps: |
-      $cfg = [regex]::Escape($env:configuration)
-      $targets = Get-ChildItem -Path "Source" -Recurse -File |
-          Where-Object {
-              $_.Extension -in ".exe", ".dll" -and
-              $_.BaseName -match "Tests$" -and
-              $_.FullName -match "\\(Tests|[^\\]+\.Tests)\\bin\\(.*\\)?$cfg\\" -and
-              $_.FullName -notmatch "\\(ref|publish|runtimes)\\"
-          } |
-          Group-Object { Join-Path $_.DirectoryName $_.BaseName }
-
-      if (-not $targets) {
-          Write-Host "No test assemblies found. Skipping tests." -ForegroundColor Yellow
-          return
-      }
-
-      foreach ($group in $targets) {
-          $basePath = $group.Name
-          $dir = $group.Group[0].DirectoryName
-          $exePath = "$basePath.exe"
-          $dllPath = "$basePath.dll"
-
-          $hasXunitV3 = [bool](Get-ChildItem -LiteralPath $dir -Filter "xunit.v3.runner.*.dll" -File)
-          $hasMtpOnly = (Test-Path -LiteralPath (Join-Path $dir "Microsoft.Testing.Platform.dll")) -and
-                        (-not (Test-Path -LiteralPath (Join-Path $dir "testhost.dll")))
-          $isStandaloneRunner = (Test-Path -LiteralPath $exePath) -and ($hasXunitV3 -or $hasMtpOnly)
-
-          Push-Location -LiteralPath $dir
-          try {
-              $global:LASTEXITCODE = 0
-              if ($isStandaloneRunner) {
-                  Write-Host "Running standalone test executable: $exePath" -ForegroundColor Cyan
-                  & $exePath
-              } elseif (Test-Path -LiteralPath $dllPath) {
-                  Write-Host "Running VSTest assembly: $dllPath" -ForegroundColor Cyan
-                  & vstest.console.exe $dllPath /logger:Appveyor
-              } else {
-                  throw "Unsupported test executable without xUnit v3 or MTP runtime: $exePath"
-              }
-
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          } finally {
-              Pop-Location
+      if (-not (dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.NETCore\.App 8\.' })) {
+          $installer = Join-Path $env:TEMP 'dotnet-install.ps1'
+          Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile $installer -UseBasicParsing
+          & $installer -Runtime dotnet -Channel 8.0 -Architecture x64 -InstallDir (Split-Path (Get-Command dotnet.exe).Source -Parent)
+          if (-not (dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.NETCore\.App 8\.' })) {
+              throw 'The .NET 8 runtime is required to run the portable test suite.'
           }
       }
 
-after_build:
-  - >-
-      7z a -r "%APPVEYOR_PROJECT_NAME%_Build_%APPVEYOR_BUILD_NUMBER%.zip"
-      -i!"Source\*\bin\*"
-      -x!"Source\Tests\bin\*"
-      -x!"Source\*.Tests\bin\*"
+before_build:
+  - dotnet nuget locals all --clear
+  - dotnet restore "%SOLUTION_PATH%"
+
+build_script:
+  - dotnet build "%SOLUTION_PATH%" --configuration %configuration% --no-restore -p:GenerateResourceUsePreserializedResources=true
+
+test_script:
+  - ps: |
+      $testResults = Join-Path $env:APPVEYOR_BUILD_FOLDER 'Source\TestResults'
+      $projects = @(
+          'Source\RegexFileCleaner.Tests\RegexFileCleaner.Tests.vbproj',
+          'Source\RegexFileCleaner.Windows.Tests\RegexFileCleaner.Windows.Tests.vbproj'
+      )
+      foreach ($project in $projects) {
+          $name = [IO.Path]::GetFileNameWithoutExtension($project)
+          $reportPath = Join-Path $testResults "$name.trx"
+          if (Test-Path -LiteralPath $reportPath) { Remove-Item -LiteralPath $reportPath -Force }
+          dotnet test $project --configuration $env:configuration --no-build --no-restore --logger "trx;LogFileName=$name.trx" --results-directory $testResults
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path -LiteralPath $reportPath)) { throw "Missing test report for $name." }
+          [xml]$report = Get-Content -LiteralPath $reportPath -Raw
+          $counters = $report.SelectSingleNode("//*[local-name()='ResultSummary']/*[local-name()='Counters']")
+          if ($null -eq $counters -or [int]$counters.GetAttribute('executed') -le 0) {
+              throw "No tests were executed in $name."
+          }
+      }
+
+after_test:
+  # Package only the desktop output, including dependencies and native resources.
+  - ps: |
+      $output = Join-Path $env:APPVEYOR_BUILD_FOLDER $env:APP_OUTPUT_PATH
+      $archive = Join-Path $env:APPVEYOR_BUILD_FOLDER "$($env:APPVEYOR_PROJECT_NAME)_Build_$($env:APPVEYOR_BUILD_NUMBER).zip"
+      if (-not (Test-Path -LiteralPath (Join-Path $output 'Regex File Cleaner.exe') -PathType Leaf)) {
+          throw 'Application executable was not found in the Release output.'
+      }
+      Push-Location -LiteralPath $output
+      try {
+          & 7z a -tzip $archive '.\*'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      } finally {
+          Pop-Location
+      }
 
 artifacts:
   - path: "%APPVEYOR_PROJECT_NAME%_Build_%APPVEYOR_BUILD_NUMBER%.zip"

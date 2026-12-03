@@ -37,7 +37,6 @@ Namespace DevCase.Win32.Interfaces
     <InterfaceType(ComInterfaceType.InterfaceIsIUnknown)>
     Public Interface IFileOperation
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Enables a handler to provide status and error information for all operations.
         ''' </summary>
@@ -65,7 +64,6 @@ Namespace DevCase.Win32.Interfaces
         Function Advise(pfops As IFileOperationProgressSink,
           <[Out]> ByRef pdwCookie As UInteger) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Terminates an advisory connection previously established through <see cref="IFileOperation.Advise"/>
         ''' </summary>
@@ -83,7 +81,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function Unadvise(dwCookie As UInteger) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Sets parameters for the current operation.
         ''' </summary>
@@ -103,7 +100,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function SetOperationFlags(dwOperationFlags As FileOperationFlags) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Not implemented.
         ''' </summary>
@@ -119,7 +115,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function SetProgressMessage(<MarshalAs(UnmanagedType.LPWStr)> pszMessage As String) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Specifies a dialog box used to display the progress of the operation.
         ''' </summary>
@@ -135,7 +130,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function SetProgressDialog(popd As IntPtr) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of properties and values to be set on an item or items.
         ''' </summary>
@@ -153,7 +147,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function SetProperties(pproparray As IntPtr) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Sets the parent or owner window for progress and dialog windows.
         ''' </summary>
@@ -169,7 +162,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function SetOwnerWindow(hwndParent As IntPtr) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a single item whose property values are to be set.
         ''' </summary>
@@ -185,7 +177,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function ApplyPropertiesToItem(psiItem As IShellItem) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of items for which to apply a common set of property values.
         ''' </summary>
@@ -205,7 +196,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function ApplyPropertiesToItems(<MarshalAs(UnmanagedType.Interface)> punkItems As Object) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a single item that is to be given a new display name.
         ''' </summary>
@@ -237,7 +227,6 @@ Namespace DevCase.Win32.Interfaces
                             pszNewName As String,
                             pfopsItem As IFileOperationProgressSink) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of items that are to be given a new display name. All items are given the same name.
         ''' </summary>
@@ -262,7 +251,6 @@ Namespace DevCase.Win32.Interfaces
         Function RenameItems(<MarshalAs(UnmanagedType.Interface)> pUnkItems As Object,
                                 <MarshalAs(UnmanagedType.LPWStr)> pszNewName As String) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a single item that is to be moved to a specified destination.
         ''' </summary>
@@ -303,7 +291,6 @@ Namespace DevCase.Win32.Interfaces
                           pszNewName As String,
                           pfopsItem As IFileOperationProgressSink) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of items that are to be moved to a specified destination.
         ''' </summary>
@@ -328,7 +315,6 @@ Namespace DevCase.Win32.Interfaces
         Function MoveItems(<MarshalAs(UnmanagedType.Interface)> punkItems As Object,
                                                                 psiDestinationFolder As IShellItem) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a single item that is to be copied to a specified destination.
         ''' </summary>
@@ -368,7 +354,6 @@ Namespace DevCase.Win32.Interfaces
                           pszCopyName As String,
                           pfopsItem As IFileOperationProgressSink) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of items that are to be copied to a specified destination.
         ''' </summary>
@@ -393,7 +378,6 @@ Namespace DevCase.Win32.Interfaces
         Function CopyItems(<MarshalAs(UnmanagedType.Interface)> punkItems As Object,
                                                                 psiDestinationFolder As IShellItem) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a single item that is to be deleted.
         ''' </summary>
@@ -419,7 +403,6 @@ Namespace DevCase.Win32.Interfaces
         Function DeleteItem(psiItem As IShellItem,
                             pfopsItem As IFileOperationProgressSink) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a set of items that are to be deleted.
         ''' </summary>
@@ -439,7 +422,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function DeleteItems(<MarshalAs(UnmanagedType.Interface)> punkItems As Object) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Declares a new item that is to be created in a specified location.
         ''' </summary>
@@ -495,7 +477,6 @@ Namespace DevCase.Win32.Interfaces
                          pszTemplateName As String,
                          pfopsItem As IFileOperationProgressSink) As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Executes all selected operations.
         ''' </summary>
@@ -511,7 +492,6 @@ Namespace DevCase.Win32.Interfaces
         <PreserveSig>
         Function PerformOperations() As Integer
 
-        ' @@@ChatGPT: El HRESULT vuelve por el registro de retorno. PreserveSig evita un parámetro de salida inexistente.
         ''' <summary>
         ''' Gets a value that states whether any file operations initiated 
         ''' by a call to <see cref="IFileOperation.PerformOperations"/> were stopped before they were complete. 

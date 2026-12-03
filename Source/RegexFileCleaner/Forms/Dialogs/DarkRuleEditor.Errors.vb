@@ -42,16 +42,21 @@
         ''' <summary>Owned small title-bar icon for the current native window, or zero between handles.</summary>
         Private captionIcon As IntPtr
 
-        ''' <summary>Sets the small caption icon directly without making a second, scaled Form.Icon.</summary>
-        ''' <param name="e">Window creation event data.</param>
-        Protected Overrides Sub OnHandleCreated(e As EventArgs)
-            MyBase.OnHandleCreated(e)
+        ''' <summary>
+        ''' Assigns the small caption icon after WinForms completes the native window initialization.
+        ''' </summary>
+        Protected Overrides Sub CreateHandle()
+            MyBase.CreateHandle()
+
             If DesignMode OrElse Not IsHandleCreated OrElse captionIcon <> IntPtr.Zero Then Return
-            Const SetIcon As Integer = &H80
+
+            Const WM_SETICON As Integer = &H80
+
             Using image As Bitmap = MenuGlyph(DarkTheme.EditSymbol)
                 captionIcon = image.GetHicon()
             End Using
-            NativeMethods.SendMessage(Handle, SetIcon, IntPtr.Zero, captionIcon)
+
+            NativeMethods.SendMessage(Me.Handle, WM_SETICON, IntPtr.Zero, captionIcon)
         End Sub
 
         ''' <summary>Releases only the HICON created for this window, including during handle recreation.</summary>

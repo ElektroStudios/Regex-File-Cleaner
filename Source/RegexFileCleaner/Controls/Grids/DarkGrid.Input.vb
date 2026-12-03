@@ -1,5 +1,8 @@
 ﻿Namespace Global.RegexFileCleaner.Controls
     Partial Public NotInheritable Class DarkGrid
+        ''' <summary>Maximum expression tooltip length in UTF-16 code units, including the ellipsis.</summary>
+        Private Const ExpressionHintMaxLength As Integer = 1000
+
         ''' <summary>Tracks consecutive presses on the same row.</summary>
         Private ReadOnly clickPair As New RowClicks()
         ''' <summary>Delays tooltip display until the pointer rests.</summary>
@@ -69,6 +72,22 @@
             If Enabled AndAlso e.Button = MouseButtons.None AndAlso e.Y >= ColumnHeadersHeight Then hintTimer.Start()
         End Sub
 
+        ''' <summary>Limits expression tooltip text without modifying the underlying cell value.</summary>
+        ''' <param name="value">The non-null formatted cell text.</param>
+        ''' <param name="columnName">The internal name of the hovered column.</param>
+        ''' <returns>The original text or a shortened expression ending with a Unicode ellipsis.</returns>
+        ''' <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="Nothing"/>.</exception>
+        Friend Shared Function GetHintText(value As String, columnName As String) As String
+            If value Is Nothing Then Return String.Empty
+            If Not String.Equals(columnName, "patternColumn", StringComparison.Ordinal) OrElse
+               value.Length <= ExpressionHintMaxLength Then Return value
+
+            Dim length As Integer = ExpressionHintMaxLength - 1
+            ' Do not split a UTF-16 surrogate pair at the truncation boundary.
+            If Char.IsHighSurrogate(value(length - 1)) AndAlso Char.IsLowSurrogate(value(length)) Then length -= 1
+            Return $"{value.Substring(0, length)}…"
+        End Function
+
         ''' <summary>Shows an offset tooltip only when the cell text is clipped.</summary>
         ''' <param name="sender">Object that raised the event.</param>
         ''' <param name="e">Event data supplied by the control.</param>
@@ -93,7 +112,7 @@
             Dim screenPoint As Point = PointToScreen(p)
             Dim work As Rectangle = Screen.FromPoint(screenPoint).WorkingArea
             Dim y As Integer = If(screenPoint.Y + 32 + size.Height < work.Bottom, p.Y + 26, p.Y - size.Height - 32)
-            hint.Show(value, Me, p.X + 16, y, 8000)
+            hint.Show(GetHintText(value, cell.OwningColumn.Name), Me, p.X + 16, y, 8000)
             hintVisible = True
         End Sub
 

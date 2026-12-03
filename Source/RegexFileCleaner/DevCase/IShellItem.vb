@@ -77,7 +77,6 @@ Namespace DevCase.Win32.Interfaces
         ''' </returns>
         Function GetParent() As IShellItem
 
-        ' @@@ChatGPT: El Shell devuelve un puntero a una cadena asignada con el asignador COM.
         ''' <summary>
         ''' Gets the display name of the <see cref="IShellItem"/> object.
         ''' </summary>

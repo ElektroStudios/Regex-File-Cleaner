@@ -173,7 +173,6 @@ Namespace DevCase.Win32.Interfaces
                          <MarshalAs(UnmanagedType.U4)> result As Integer,
                                                        newlyCreated As IShellItem)
 
-        ' @@@ChatGPT: La traducción COM conserva los errores del HRESULT con la firma Sub.
         ''' <summary>
         ''' Performs caller-implemented actions before the copy process for each item begins.
         ''' </summary>
