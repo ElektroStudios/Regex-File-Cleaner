@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+    <IsTestProject Condition="'$(OS)' == 'Windows_NT'">true</IsTestProject>
+    <IsTestProject Condition="'$(OS)' != 'Windows_NT'">false</IsTestProject>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RegexFileCleaner\RegexFileCleaner.vbproj" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+  </ItemGroup>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants),TEST_NATIVE=True</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\Interop\NativeMethods.vb" Link="Interop\NativeMethods.vb" />
+    <Import Include="RegexFileCleaner.Windows.Tests.Interop" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="RegexFileCleaner.Forms" />
+    <Import Include="RegexFileCleaner.Controls" />
+    <Import Include="RegexFileCleaner.Interaction" />
+    <Import Include="RegexFileCleaner.Presentation" />
+    <Import Include="RegexFileCleaner.Services" />
+    <Import Include="RegexFileCleaner.Theming" />
+  </ItemGroup>
+</Project>

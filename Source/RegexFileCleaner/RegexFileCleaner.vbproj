@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace></RootNamespace>
+    <AssemblyName>Regex File Cleaner</AssemblyName>
+    <MyType>WindowsForms</MyType>
+    <StartupObject>My.MyApplication</StartupObject>
+    <ApplicationIcon>Resources\App.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <AssemblyTitle>Regex File Cleaner</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RegexFileCleaner.Core\RegexFileCleaner.Core.vbproj" />
+    <Reference Include="System.Configuration" />
+    <PackageReference Include="Ookii.Dialogs.WinForms" Version="4.0.0" />
+    <PackageReference Include="Scintilla5.NET" Version="7.1.1" />
+    <PackageReference Include="System.Resources.Extensions" Version="11.0.0" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\GitHub.png" LogicalName="GitHub.png" />
+    <Compile Update="Forms\Main\Form1.Folders.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Rules.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Actions.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Search.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Removal.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.ResultRows.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Transfer.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Dialogs\TransferDialog.vb" SubType="Form" />
+    <Compile Update="Forms\Dialogs\TransferDialog.Designer.vb" DependentUpon="TransferDialog.vb" />
+    <Compile Update="Forms\Dialogs\DarkPrompt.Error.vb" DependentUpon="DarkPrompt.vb" SubType="Code" />
+    <Compile Update="Forms\Dialogs\DarkRuleEditor.Errors.vb" DependentUpon="DarkRuleEditor.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Appearance.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Results.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Window.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Controls\Grids\DarkGrid.Input.vb" DependentUpon="DarkGrid.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.vb" SubType="Form" />
+    <Compile Update="Forms\Main\Form1.Grids.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Commands.vb" DependentUpon="Form1.vb" SubType="Code" />
+    <Compile Update="Forms\Main\Form1.Designer.vb" DependentUpon="Form1.vb" />
+    <Compile Update="Forms\Dialogs\DarkRuleEditor.vb" SubType="Form" />
+    <Compile Update="Forms\Dialogs\DarkRuleEditor.Designer.vb" DependentUpon="DarkRuleEditor.vb" />
+    <Compile Update="Forms\Dialogs\DarkPrompt.vb" SubType="Form" />
+    <Compile Update="Forms\Dialogs\DarkPrompt.Designer.vb" DependentUpon="DarkPrompt.vb" />
+    <Compile Update="Controls\Grids\DarkGrid.vb" SubType="Component" />
+    <Compile Update="Controls\Grids\DarkScrollBar.vb" SubType="Component" />
+    <Compile Update="Controls\Editors\RuleTextBox.vb" SubType="Component" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="System.Drawing" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants),DESKTOP_NATIVE=True</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\Interop\NativeMethods.vb" Link="Interop\NativeMethods.vb" />
+    <Import Include="RegexFileCleaner.Interop" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="RegexFileCleaner.Forms" />
+    <Import Include="RegexFileCleaner.Controls" />
+    <Import Include="RegexFileCleaner.Interaction" />
+    <Import Include="RegexFileCleaner.Presentation" />
+    <Import Include="RegexFileCleaner.Services" />
+    <Import Include="RegexFileCleaner.Theming" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RegexFileCleaner.Core\RegexFileCleaner.Core.vbproj" />
+    <Compile Include="..\RegexFileCleaner\Interaction\ColumnDrag.vb" Link="Shared\ColumnDrag.vb" />
+    <Compile Include="..\RegexFileCleaner\Interaction\RowClicks.vb" Link="Shared\RowClicks.vb" />
+    <Compile Include="..\RegexFileCleaner\Interaction\ClickCounter.vb" Link="Shared\ClickCounter.vb" />
+    <Compile Include="..\RegexFileCleaner\Interaction\InteractionBounds.vb" Link="Shared\InteractionBounds.vb" />
+    <Compile Include="..\RegexFileCleaner\Presentation\RuleDefaults.vb" Link="Shared\RuleDefaults.vb" />
+    <Compile Include="..\RegexFileCleaner\Presentation\TransferText.vb" Link="Shared\TransferText.vb" />
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="RegexFileCleaner.Interaction" />
+    <Import Include="RegexFileCleaner.Presentation" />
+  </ItemGroup>
+</Project>
