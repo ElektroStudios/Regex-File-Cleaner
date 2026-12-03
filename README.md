@@ -3,7 +3,7 @@
   
   <h1>Regex File Cleaner</h1>
 
-### A Windows desktop tool for finding, reviewing and managing files and folders using regular expressions.
+### A Windows desktop application to find and clean up files and folders using regular expressions.
 
 </div>
 
@@ -40,9 +40,9 @@
 
 ## 👋 Introduction
 
-**Regex File Cleaner** is a VB.NET Windows Forms application that searches file or folder names using one or more .NET regular expressions. Matching items are displayed in a results list, where you can inspect the expressions and captures that matched each name before deciding what to do with it.
+**Regex File Cleaner** is a Windows Forms application that searches file or folder names using one or more .NET regular expressions. Matching items are displayed in a results list, where you can inspect the expressions and captures that matched each name before deciding what to do with it.
 
-Selected results can be sent to the Recycle Bin, permanently deleted, copied or moved to another folder. Searching itself does not modify the filesystem.
+Selected results can be sent to the Recycle Bin, permanently deleted, copied or moved to another folder.
 
 ## 💡 Motivation
 
@@ -71,40 +71,43 @@ The idea behind this tool is to keep reusable regular expressions and review the
 - Review a sortable results list with selectable items, full or abbreviated paths, match details and skipped entries.
 - Send selected items to the Windows Recycle Bin, permanently delete them, copy them or move them after confirmation.
 - Configure transfer options: overwrite existing files, preserve folder structure, file attributes and file dates.
-- Keep remaining results after operations instead of discarding the entire search list.
 - Cancel ongoing operations and monitor progress, including Windows taskbar progress.
 - Switch between light and dark themes.
 
 ## ⚠️ Limitations
 
 - Regular expressions match item names, not file contents or full directory paths.
-- Patterns use the .NET regular expression engine and are case-sensitive unless the expression specifies otherwise (for example, `(?i)`). Each regex match has a 250 ms timeout; a timeout aborts the scan with an error.
-- Reparse points, including junctions and symbolic links, are skipped during scanning. Inaccessible entries and ambiguous Windows names may also be skipped.
-- Recycle Bin support depends on Windows and the target location. Permanent deletion cannot be undone by this application.
+- Patterns use the .NET regular expression engine and are case-sensitive unless the expression specifies otherwise (for example, `(?i)`).
+- Inaccessible directories, and reparse points, including junctions and symbolic links, are skipped and reported in the scanning.
+- Permanent deletion of files and folders cannot be undone by this application.
 - Acting on a selected folder also affects its contents, including items that did not match a rule. Cancellation does not undo operations already completed.
 
 ## 📝 Requirements
 
-- Microsoft Windows with .NET Framework 4.8 or later compatible .NET Framework runtime (such as 4.8.1).
+- Microsoft Windows with .NET Framework 4.8.
 - For building from source: a Windows development environment with a recent .NET SDK (for example, .NET 10 SDK).
 - For running the portable unit tests: .NET 8 runtime. The Windows-specific test suite targets .NET Framework 4.8.
 
 ## 🚀 Getting Started
 
 1. Navigate to the **[Releases page](https://github.com/ElektroStudios/Regex-File-Cleaner/releases/latest)**.
-2. Download the latest application archive, if available, and extract its contents to your preferred directory.
-3. Run `Regex File Cleaner.exe`, keeping its accompanying files in the same directory.
+2. Download the latest application archive, and extract its contents to your preferred directory.
+3. Run `Regex File Cleaner.exe`.
 4. Choose an input folder, configure the search options and edit or select the regex rules you want to apply.
 5. Click **Search** to preview matching items. Inspect the results and select only the items you want to process.
 6. Choose an action from the drop-down next to the action button and confirm the operation. For copy or move, specify a destination and review the transfer options.
 
 ### Example
 
-To locate `.tmp` and `.bak` files, enter `tmp; bak` in **Extensions**, enable matching file extensions, and add this rule:
+To locate duplicate image files with names such as `photo (1).jpg`, `wallpaper (2).png` or `picture (15).webp`, enter `jpg; jpeg; png; webp` in **Extensions**, enable matching file extensions, and add the following regular expression:
 
 ```regex
-(?i)\.(tmp|bak)$
+ \(\d+\)\.[^.]+$
 ```
+
+This rule matches filenames ending with a numeric suffix in parentheses before the file extension, a common naming convention for automatically renamed copies.
+
+Review the matching files before performing any file operation, as matching this naming pattern does not guarantee identical file contents.
 
 Select the rule, run **Search** and review the results before choosing an action. This expression matches the file extension, regardless of letter case.
 
@@ -135,7 +138,6 @@ This work relies on the following technologies, libraries or resources:
  - [.NET Framework](https://dotnet.microsoft.com/en-us/download/dotnet-framework) and Windows Forms
  - [Scintilla5.NET](https://www.nuget.org/packages/Scintilla5.NET) — regex and match details editors
  - [Ookii.Dialogs.WinForms](https://www.nuget.org/packages/Ookii.Dialogs.WinForms) — Windows folder dialogs
- - [System.Resources.Extensions](https://www.nuget.org/packages/System.Resources.Extensions) — resource support
  - [xUnit.net v3](https://xunit.net/) — automated tests
  - [GitHub Octicons](https://github.com/primer/octicons) — GitHub icon ([license](Source/RegexFileCleaner/Resources/Octicons-LICENSE.txt))
 
