@@ -137,6 +137,7 @@ This work relies on the following technologies, libraries or resources:
 
  - [.NET Framework](https://dotnet.microsoft.com/en-us/download/dotnet-framework) and Windows Forms
  - [Scintilla5.NET](https://www.nuget.org/packages/Scintilla5.NET) — regex and match details editors
+ - [Scintilla](https://www.scintilla.org/) and [Lexilla](https://www.scintilla.org/Lexilla.html) by Neil Hodgson and contributors — native text editing and lexer components used by Scintilla5.NET ([license](https://www.scintilla.org/License.txt))
  - [Ookii.Dialogs.WinForms](https://www.nuget.org/packages/Ookii.Dialogs.WinForms) — Windows folder dialogs
  - [xUnit.net v3](https://xunit.net/) — automated tests
  - [GitHub Octicons](https://github.com/primer/octicons) — GitHub icon ([license](Source/RegexFileCleaner/Resources/Octicons-LICENSE.txt))
