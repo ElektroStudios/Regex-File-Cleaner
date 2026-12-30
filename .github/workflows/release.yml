@@ -1,0 +1,161 @@
+# Build and test the Windows desktop application and prepare its Inno Setup distribution.
+# Releases are never published automatically; draft mode requires manual publication.
+name: Publish Release
+
+on:
+  # Expose the Run workflow button in the GitHub Actions interface.
+  workflow_dispatch:
+    inputs:
+      # build-only: generate downloadable files without creating a tag or release.
+      # draft: create a draft release for manual review and publication.
+      mode:
+        description: Publication mode
+        type: choice
+        required: true
+        default: build-only
+        options:
+          - build-only
+          - draft
+
+# Default to read-only access.
+permissions:
+  contents: read
+
+jobs:
+  # Follow the existing AppVeyor restore, build and test procedure.
+  build:
+    runs-on: windows-2025-vs2026
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          # .NET 8 supplies the portable test runtime.
+          # .NET 10 supplies the SDK required by Microsoft.Testing.Platform.
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore and build solution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $solution = 'Source/Regex File Cleaner.sln'
+
+          # Preserve the existing four-project solution and resource configuration.
+          & dotnet nuget locals all --clear
+          if ($LASTEXITCODE -ne 0) {
+              throw "NuGet cache cleanup failed: $LASTEXITCODE"
+          }
+
+          & dotnet restore $solution
+          if ($LASTEXITCODE -ne 0) {
+              throw "NuGet restore failed: $LASTEXITCODE"
+          }
+
+          & dotnet build $solution --configuration Release --no-restore -p:GenerateResourceUsePreserializedResources=true
+          if ($LASTEXITCODE -ne 0) {
+              throw "Build failed: $LASTEXITCODE"
+          }
+
+      - name: Run portable and Windows unit tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $testResults = Join-Path $env:RUNNER_TEMP 'regex-file-cleaner-test-results'
+          New-Item -ItemType Directory -Path $testResults | Out-Null
+
+          # global.json selects Microsoft.Testing.Platform.
+          # Use the same xUnit v3 invocation and TRX checks as AppVeyor.
+          $projects = @(
+              'Source/RegexFileCleaner.Tests/RegexFileCleaner.Tests.vbproj',
+              'Source/RegexFileCleaner.Windows.Tests/RegexFileCleaner.Windows.Tests.vbproj'
+          )
+
+          foreach ($project in $projects) {
+              $name = [IO.Path]::GetFileNameWithoutExtension($project)
+              $reportPath = Join-Path $testResults "$name.trx"
+
+              & dotnet test --project $project --configuration Release --no-build --no-restore --results-directory $testResults -- --report-xunit-trx --report-xunit-trx-filename "$name.trx"
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Unit tests failed in ${name}: $LASTEXITCODE"
+              }
+
+              if (-not (Test-Path -LiteralPath $reportPath -PathType Leaf)) {
+                  throw "Missing test report for $name."
+              }
+
+              [xml]$report = Get-Content -LiteralPath $reportPath -Raw
+              $counters = $report.SelectSingleNode("//*[local-name()='ResultSummary']/*[local-name()='Counters']")
+              if ($null -eq $counters -or [int]$counters.GetAttribute('executed') -le 0) {
+                  throw "No tests were executed in $name."
+              }
+          }
+
+      - name: Stage application binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          # Package only the freshly built net48 desktop application.
+          # Preserve dependencies, native Scintilla libraries and subdirectories.
+          # Never copy either test project's output.
+          $source = Join-Path $env:GITHUB_WORKSPACE 'Source/RegexFileCleaner/bin/Release/net48'
+          $target = Join-Path $env:RUNNER_TEMP 'application'
+
+          foreach ($name in @('Regex File Cleaner.exe', 'RegexFileCleaner.Core.dll', 'Regex File Cleaner.exe.config')) {
+              if (-not (Test-Path -LiteralPath (Join-Path $source $name) -PathType Leaf)) {
+                  throw "Required distribution file missing: $name"
+              }
+          }
+
+          New-Item -ItemType Directory -Path $target | Out-Null
+          Get-ChildItem -LiteralPath $source -Force |
+              Copy-Item -Destination $target -Recurse -Force
+
+      - name: Upload application binaries
+        uses: actions/upload-artifact@v4
+        with:
+          # Intermediate artifact consumed by the reusable release workflow.
+          name: application
+          path: ${{ runner.temp }}/application/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  # Package the tested application and optionally create a draft release.
+  release:
+    needs: build
+    permissions:
+      contents: write
+    uses: ElektroStudios/Reusable-Workflows/.github/workflows/inno-setup-release.yml@main
+    with:
+      # Exact repository-relative name of the original Inno Setup source archive.
+      installer-archive: '# Inno Setup Source-Code.zip'
+
+      # Repository-relative path to the version-specific release notes.
+      changelog-path: 'Docs/CHANGELOG.md'
+
+      # Main executable in the uploaded application artifact.
+      # Its Windows FileVersion determines the distribution version (1.0.0.0 -> 1.0.0).
+      executable: 'Regex File Cleaner.exe'
+
+      # Exclude PDB symbols and assembly XML documentation from both packages.
+      # Preserve native libraries, runtime configuration and other required files.
+      remove-dotnet-development-files: true
+
+      # Product name and filename templates for the two public release assets.
+      asset-prefix: 'Regex File Cleaner'
+      installer-name-format: '{prefix} v{version} SETUP.exe'
+      archive-name-format: '{prefix} v{version} PORTABLE.zip'
+
+      # Name of the intermediate artifact containing the staged distribution files.
+      artifact-name: application
+
+      # Both modes always generate the installer and application ZIP.
+      mode: ${{ inputs.mode }}
