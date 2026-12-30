@@ -155,20 +155,7 @@ jobs:
           Get-ChildItem -LiteralPath $source -Force |
               Copy-Item -Destination $target -Recurse -Force
 
-          # The distribution targets Windows x86 and x64, not native ARM64.
-          # Remove only win-arm64 runtime directories from the staged application.
-          # Preserve the x86/x64 native Scintilla libraries and all other resources.
-          $arm64Directories = @(Get-ChildItem -LiteralPath $target -Directory -Recurse -Force |
-              Where-Object { $_.Name -ieq 'win-arm64' } |
-              Sort-Object { $_.FullName.Length } -Descending)
-          foreach ($directory in $arm64Directories) {
-              Write-Host "Excluded unsupported runtime directory: $($directory.FullName)"
-              Remove-Item -LiteralPath $directory.FullName -Recurse -Force
-          }
-          if (@(Get-ChildItem -LiteralPath $target -Directory -Recurse -Force |
-                  Where-Object { $_.Name -ieq 'win-arm64' }).Count -ne 0) {
-              throw 'The staged application still contains a win-arm64 directory.'
-          }
+          # Preserve all native Scintilla runtime architectures supplied by the project.
 
       - name: Upload application binaries
         uses: actions/upload-artifact@v4
